@@ -2,102 +2,236 @@
 @import '@fontsource/pinyon-script/latin-400.css';
 
 :root {
+  color: #601623;
+  background: #fff0df;
+  font: 500 100% 'Cormorant Garamond', Georgia, serif;
   --paper: #fff0df;
   --maroon: #601623;
   --gold: #aa733c;
   --script: 'Pinyon Script', cursive;
   --scene: url('/joglo.webp');
-  font: 500 100% 'Cormorant Garamond', Georgia, serif;
-  color: var(--maroon);
-  background: var(--paper);
 }
 
-body, h1, p {
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100svh;
   margin: 0;
 }
 
-.invitation {
-  box-sizing: border-box;
+button {
+  font: inherit;
+}
+
+.cover {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(1rem, 4vw, 3rem);
+  overflow-y: auto;
+  background: var(--paper) var(--scene) center / cover no-repeat;
+  animation: cover-arrive 500ms ease-out both;
+}
+
+.cover[hidden] {
+  display: none;
+}
+
+.cover__card {
+  position: relative;
+  width: min(100%, 40rem);
+  display: grid;
+  justify-items: center;
+  gap: clamp(0.7rem, 2.2vh, 1.4rem);
+  padding: clamp(1.5rem, 7vh, 4.25rem) clamp(1.2rem, 6vw, 4rem);
+  text-align: center;
+  background: rgb(255 247 237 / 85%);
+  border: 1px solid rgb(170 115 60 / 68%);
+  outline: 1px solid rgb(170 115 60 / 42%);
+  outline-offset: 5px;
+  box-shadow: 0 1.2rem 5rem rgb(65 31 21 / 12%);
+}
+
+.cover__card::before,
+.cover__card::after {
+  content: '✦';
+  position: absolute;
+  color: var(--gold);
+  font-size: 0.72rem;
+}
+
+.cover__card::before {
+  top: 0.6rem;
+  left: 0.7rem;
+}
+
+.cover__card::after {
+  right: 0.7rem;
+  bottom: 0.6rem;
+}
+
+.cover__eyebrow {
+  margin: 0;
+  font: 400 clamp(1.55rem, 4.3vw, 2.3rem)/1.15 var(--script);
+}
+
+.cover__title {
+  margin: 0;
+  font-size: clamp(0.75rem, 1.8vw, 0.95rem);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.cover__ornament,
+.invitation-content__ornament {
+  color: var(--gold);
+  font: 400 2.1rem/1 var(--script);
+}
+
+.cover__names {
+  display: grid;
+  justify-items: center;
+  gap: 0.22em;
+  margin: 0.15rem 0 0.7rem;
+  font-size: clamp(1.65rem, 6vw, 3.15rem);
+  line-height: 1.08;
+  letter-spacing: 0.035em;
+}
+
+.cover__ampersand {
+  color: var(--gold);
+  font: 400 0.9em/1 var(--script);
+}
+
+.cover__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  min-height: 3.25rem;
+  padding: 0.8rem 1.6rem;
+  color: #fff8ed;
+  background: var(--maroon);
+  border: 1px solid #8e4e2e;
+  border-radius: 999px;
+  box-shadow: 0 0.35rem 1rem rgb(96 22 35 / 20%);
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.cover__button:hover {
+  background: #762434;
+  box-shadow: 0 0.5rem 1.2rem rgb(96 22 35 / 25%);
+  transform: translateY(-2px);
+}
+
+.cover__button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.cover__button:disabled {
+  cursor: default;
+}
+
+.cover__note {
+  max-width: 24rem;
+  margin: 0.25rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.cover.is-opening {
+  pointer-events: none;
+  animation: cover-open 760ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.invitation-content {
   min-height: 100vh;
   min-height: 100svh;
   display: grid;
   align-content: center;
   justify-items: center;
-  gap: clamp(0.75rem, 2svh, 1.75rem);
-  padding: 3svh 15% 53svh;
+  gap: 1rem;
+  padding: 2rem;
   text-align: center;
-  background: var(--scene) center / 100% 100% no-repeat;
+  background:
+    linear-gradient(rgb(255 240 223 / 83%), rgb(255 240 223 / 90%)),
+    var(--scene) center / cover fixed;
 }
 
-.intro {
-  font: 400 clamp(1.6rem, 5svh, 4rem)/1.2 var(--script);
+.invitation-content[aria-hidden='true'] {
+  visibility: hidden;
 }
 
-h1 {
-  font-size: clamp(2rem, min(6.4vw, 10svh), 8rem);
-  font-weight: 500;
-  line-height: 1;
-  text-transform: uppercase;
-  letter-spacing: 0.045em;
-  overflow-wrap: anywhere;
+.invitation-content__ornament {
+  margin: 0;
 }
 
-.ampersand {
-  font-size: 0.68em;
-  vertical-align: 0.12em;
-  color: #93602f;
+.invitation-content > p {
+  margin: 0;
 }
 
-time {
-  display: flex;
-  align-items: center;
-  gap: 0.9em;
-  font-size: clamp(1rem, 2.7svh, 1.75rem);
-  letter-spacing: 0.055em;
+.invitation-content__names {
+  max-width: 40rem;
+  font-size: clamp(1.3rem, 4vw, 2rem);
+  line-height: 1.35;
 }
 
-time::before, time::after {
-  content: '';
-  width: 2em;
-  height: 1px;
-  background: var(--gold);
+.invitation-content__names span {
+  color: var(--gold);
+  font-family: var(--script);
 }
 
-/* Bingkai atas dan joglo memakai gambar yang sama agar proporsinya tetap terjaga di HP. */
-@media (max-aspect-ratio: 6/5) {
-  .invitation {
-    position: relative;
-    isolation: isolate;
-    background: none;
-    padding: 14svh 6% min(37svh, 65vw);
+.invitation-content__note {
+  color: #705246;
+}
+
+@keyframes cover-arrive {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cover-open {
+  to {
+    opacity: 0;
+    transform: scale(1.045);
+    visibility: hidden;
+  }
+}
+
+@media (max-width: 480px) {
+  .cover {
+    background-position: center;
   }
 
-  .invitation::before, .invitation::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--scene) top center / 100% auto no-repeat;
-    mask-image: linear-gradient(black 5%, transparent min(24svh, 30vw));
+  .cover__card {
+    gap: 0.9rem;
   }
 
-  .invitation::after {
-    background-position: center bottom;
-    background-size: 145% min(111vw, 68svh);
-    mask-image: linear-gradient(to top, black min(29svh, 55vw), transparent min(49svh, 90vw));
+  .cover__names {
+    font-size: clamp(1.55rem, 7.2vw, 2rem);
   }
+}
 
-  h1 {
-    display: grid;
-    gap: 0.15em;
-    font-size: clamp(2rem, min(14vw, 8svh), 6rem);
-  }
-
-  .intro {
-    font-size: clamp(1.75rem, min(9vw, 5svh), 3.5rem);
-  }
-
-  time {
-    font-size: clamp(1rem, 4.85vw, 1.5rem);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
