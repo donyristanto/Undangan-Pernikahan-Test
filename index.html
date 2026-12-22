@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#fff0df" />
-    <meta name="description" content="Undangan pernikahan Anif Fakturesa Ravael dan Anindita Nafisah Farras Putri." />
+    <meta name="description" content="Undangan pernikahan bernuansa Jawa." />
     <title>Undangan Pernikahan</title>
     <link rel="stylesheet" href="/src/style.css" />
     <script type="module" src="/src/main.ts"></script>
@@ -13,37 +13,37 @@
     <main>
       <section class="cover" id="cover" aria-labelledby="cover-title">
         <div class="cover__card">
-          <p class="cover__eyebrow" lang="en">The Wedding Invitation</p>
+          <div class="cover__crest" aria-hidden="true"></div>
           <h1 class="cover__title" id="cover-title">Undangan Pernikahan</h1>
-          <span class="cover__ornament" aria-hidden="true">❧</span>
           <p class="cover__names">
             <span id="groom"></span>
-            <span class="cover__ampersand" aria-hidden="true">&amp;</span>
+            <span class="cover__ampersand">&amp;</span>
             <span id="bride"></span>
           </p>
-          <button class="cover__button" id="open-invitation" type="button">
-            <span aria-hidden="true">✦</span>
+          <button class="cover__button" id="open-invitation" type="button" aria-controls="invitation-content">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="2"/>
+              <path d="m3 6 9 7 9-7M3 18l6-7m12 7-6-7"/>
+            </svg>
             Buka Undangan
-            <span aria-hidden="true">✦</span>
           </button>
-          <p class="cover__note">Dengan penuh kebahagiaan, kami mengundang Anda</p>
+          <div class="cover__corners" aria-hidden="true"></div>
         </div>
+        <div class="cover__flight" aria-hidden="true"></div>
       </section>
 
       <section
         class="invitation-content"
         id="invitation-content"
         tabindex="-1"
-        aria-hidden="true"
+        inert
         aria-label="Konten undangan"
       >
-        <p class="invitation-content__ornament" aria-hidden="true">❧</p>
-        <p>Terima kasih telah membuka undangan kami.</p>
-        <p class="invitation-content__names">
-          Anif Fakturesa Ravael <span aria-hidden="true">&amp;</span>
-          Anindita Nafisah Farras Putri
-        </p>
-        <p class="invitation-content__note">Bagian undangan selanjutnya segera hadir.</p>
+        <div class="scene" aria-hidden="true"></div>
+        <div class="placeholder">
+          <p>Terima kasih telah membuka undangan kami.</p>
+          <p class="placeholder__names"></p>
+        </div>
       </section>
     </main>
   </body>
