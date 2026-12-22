@@ -50,9 +50,13 @@ Edit bagian `wedding.event` di [src/config.ts](src/config.ts). Kosongkan nilai y
 
 Musik mulai saat tamu menekan **Buka Undangan** dan otomatis berulang setiap kali selesai. Gunakan tombol di kanan atas untuk menjeda, melanjutkan, atau mencoba lagi jika terjadi kesalahan. Untuk mengganti lagu, ganti berkas `public/audio/dayasmara.m4a` dan sesuaikan judul, artis, serta jalur berkas di `wedding.music` pada [src/config.ts](src/config.ts).
 
-Kolom RSVP sementara mewajibkan nama dan pilihan kehadiran. Sesuaikan label dan pilihan di `wedding.rsvp`. Jika perlu menambah kolom, edit `#rsvp-form` di [index.html](index.html) dan validasinya di [src/guests.ts](src/guests.ts).
+Untuk demo, isi nama, pilih **Hadir** atau **Tidak hadir**, lalu tekan **Simpan RSVP**. Buka **Daftar RSVP · Demo pemilik** di bawah formulir. Setiap konfirmasi menambah satu baris. Daftar ini hanya simulasi dan bisa dilihat oleh siapa pun yang memakai profil browser yang sama.
 
-Kedua formulir masih simulasi. Jawaban RSVP tidak dikirim. Ucapan hanya tampil di tab pengirim sampai halaman dimuat ulang. Sebelum undangan dibagikan, tetapkan kolom RSVP dan hubungkan kedua formulir di `setupGuestForms` ke layanan penyimpanan jika data perlu disimpan. Untuk menampilkan ucapan bersama, muat juga daftar ucapan dari layanan tersebut.
+[src/guests.ts](src/guests.ts) menyimpan RSVP di `localStorage` dengan kunci `undangan.aan.rsvp.v1`. [src/guestbook.ts](src/guestbook.ts) menyimpan nama, ucapan, dan kode penulis di `undangan.aan.guestbook.v1`. Kedua formulir hanya memakai penyimpanan lokal. Gunakan profil browser, perangkat, dan alamat situs yang sama, termasuk port, untuk membuka kembali data. Menghapus data situs akan menghapus kedua daftar.
+
+Untuk mencoba buku ucapan, simpan satu ucapan lalu pilih nama bertanda **Anda**. Buka **Kode penulis** dan catat kodenya. Pilih **Ganti ke penulis baru** untuk mencoba penulis lain, termasuk dengan nama yang sama. Nama yang berbeda otomatis mendapat kode baru. Untuk kembali, masukkan kode sebelumnya di browser yang sama.
+
+Dalam mode **Tamu**, hanya ucapan dengan kode aktif yang dapat dibuka. **Demo pemilik** mengizinkan semua nama dibuka satu per satu dan otomatis berakhir saat halaman dimuat ulang. Siapa pun dapat mengaktifkannya. Ini hanya simulasi tampilan dengan data teks biasa. Jangan gunakan untuk data pribadi.
 
 ## Cerita dan galeri
 

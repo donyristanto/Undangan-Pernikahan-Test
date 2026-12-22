@@ -28,13 +28,13 @@ export const wedding = {
     artist: 'Wisnu Jaya',
     src: '/audio/dayasmara.m4a',
   },
-  // Contoh kolom dan pilihan RSVP. Sesuaikan sebelum undangan digunakan.
+  // Pilihan yang berlaku untuk formulir dan daftar RSVP lokal.
   rsvp: {
     name: { label: 'Nama', placeholder: 'Nama Anda' },
     attendance: {
       label: 'Kehadiran',
       placeholder: 'Pilih jawaban',
-      options: ['Hadir', 'Tidak hadir', 'Belum pasti'],
+      options: ['Hadir', 'Tidak hadir'],
     },
   },
 }
