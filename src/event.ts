@@ -1,10 +1,10 @@
 import type { wedding } from './config'
 
 const clockTime = /^([01]\d|2[0-3]):[0-5]\d$/
-const jakartaDate = new Intl.DateTimeFormat('id-ID', {
-  dateStyle: 'full',
-  timeZone: 'Asia/Jakarta',
-})
+
+function formatDate(timestamp: number, dateStyle: 'full' | 'long') {
+  return new Intl.DateTimeFormat('id-ID', { dateStyle, timeZone: 'Asia/Jakarta' }).format(timestamp)
+}
 
 function validDate(date: string) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false
@@ -48,7 +48,7 @@ function formatTime(time: string) {
   return `${time.replace(':', '.')} WIB`
 }
 
-export function showEvent({ date, startTime, akad, reception, venue, address }: typeof wedding.event) {
+export function renderEvent({ date, startTime, akad, reception, venue, address }: typeof wedding.event) {
   const section = document.querySelector<HTMLElement>('#acara')!
   section.querySelector('.venue h3')!.textContent = venue
   section.querySelector('.venue p')!.textContent = address
@@ -73,17 +73,21 @@ export function showEvent({ date, startTime, akad, reception, venue, address }: 
     if (clockTime.test(akad)) section.querySelector('#akad-time')!.textContent = formatTime(akad)
     if (clockTime.test(reception)) section.querySelector('#reception-time')!.textContent = formatTime(reception)
   }
-  section.hidden = false
   const dateLine = section.querySelector('.event__date')!
   if (!hasDate) {
     if (hasTime || hasSchedule) dateLine.textContent = 'Tanggal menyusul.'
     return
   }
 
-  dateLine.textContent = jakartaDate.format(new Date(date))
+  dateLine.textContent = formatDate(Date.parse(date), 'full')
   if (!hasTime) return
 
   // WIB selalu UTC+7, terlepas dari zona waktu perangkat tamu.
-  const target = Date.parse(`${date}T${startTime}:00+07:00`)
+  const start = `${date}T${startTime}:00+07:00`
+  const target = Date.parse(start)
+  const summary = document.querySelector<HTMLTimeElement>('.opening__summary')!
+  summary.dateTime = start
+  summary.textContent = `${formatDate(target, 'long')} · ${formatTime(startTime)}`
+  summary.hidden = false
   startCountdown(target, section.querySelector<HTMLElement>('[role="status"]')!)
 }
