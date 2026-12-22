@@ -211,28 +211,62 @@
         <div class="guestbook__paper">
           <h2 class="section-title" id="guestbook-title" data-reveal>Buku Ucapan</h2>
           <p class="guest-note" id="guestbook-note">
-            Ucapan hanya terlihat oleh Anda dan akan hilang saat halaman dimuat ulang.
+            Ucapan hanya tersimpan di browser ini. Data tidak ikut pindah ke perangkat lain
+            dan akan hilang jika data situs dihapus.
           </p>
           <div class="guestbook__body">
-            <form id="wish-form" aria-labelledby="guestbook-title" aria-describedby="guestbook-note" autocomplete="off" data-reveal>
-              <label>
-                Nama
-                <input id="wish-name" type="text" placeholder="Nama Anda" required maxlength="80"/>
-              </label>
-              <label>
-                Ucapan
-                <textarea id="wish-message" rows="4" required maxlength="600" placeholder="Tulis doa dan harapan untuk kedua mempelai"></textarea>
-              </label>
-              <button class="invitation-link" type="submit">Tampilkan Ucapan</button>
-              <p class="guest-result" role="status"></p>
-            </form>
-            <ul class="wishes" aria-label="Ucapan sementara dan contoh" data-reveal>
-              <li>
-                <h3>Contoh ucapan</h3>
-                <p>Selamat menempuh hidup baru, Anif dan Anin. Semoga rumah tangga kalian selalu penuh kasih dan kebahagiaan.</p>
-              </li>
-            </ul>
+            <div data-reveal>
+              <form id="wish-form" aria-labelledby="guestbook-title" aria-describedby="guestbook-note wish-warning" autocomplete="off">
+                <label>
+                  Nama
+                  <input id="wish-name" type="text" placeholder="Nama Anda" required maxlength="80"/>
+                </label>
+                <label>
+                  Ucapan
+                  <textarea id="wish-message" rows="4" required maxlength="600" placeholder="Tulis doa dan harapan untuk kedua mempelai"></textarea>
+                </label>
+                <button class="invitation-link" type="submit">Simpan Ucapan</button>
+                <p class="guest-result" role="status"></p>
+              </form>
+              <details class="writer" hidden>
+                <summary>Kode penulis</summary>
+                <p id="writer-info"></p>
+                <button id="new-writer" type="button">Ganti ke penulis baru</button>
+                <form id="writer-form" autocomplete="off">
+                  <label>Kode penulis sebelumnya
+                    <input id="writer-code" type="text" maxlength="8" placeholder="8 karakter" spellcheck="false" required/>
+                  </label>
+                  <button class="invitation-link" type="submit">Gunakan</button>
+                </form>
+              </details>
+            </div>
+            <div class="wish-index" data-reveal>
+              <h3 id="wish-index-title">Daftar Pengirim</h3>
+              <div class="wish-modes" role="group" aria-label="Tampilan buku ucapan">
+                <button type="button" aria-pressed="true">Tamu</button>
+                <button type="button" aria-pressed="false">Demo pemilik</button>
+              </div>
+              <p id="wish-hint" role="status"></p>
+              <ul class="wishes" aria-labelledby="wish-index-title"></ul>
+              <template id="wish-row">
+                <li>
+                  <button type="button" aria-expanded="false">
+                    <span></span>
+                    <small>Anda</small>
+                    <svg class="wish-lock" aria-label="Terkunci" role="img" viewBox="0 0 24 24">
+                      <rect x="5" y="10" width="14" height="11" rx="2"/>
+                      <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>
+                    </svg>
+                    <svg class="wish-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg>
+                  </button>
+                </li>
+              </template>
+            </div>
           </div>
+          <p class="wish-warning" id="wish-warning">
+            Akses penulis dan pemilik hanya simulasi di browser. Siapa pun bisa membuka demo pemilik.
+            Fitur ini tidak aman untuk data pribadi.
+          </p>
         </div>
       </section>
     </main>

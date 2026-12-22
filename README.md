@@ -52,7 +52,11 @@ Musik mulai saat tamu menekan **Buka Undangan** dan otomatis berulang setiap kal
 
 Untuk demo, isi nama, pilih **Hadir** atau **Tidak hadir**, lalu tekan **Simpan RSVP**. Buka **Daftar RSVP · Demo pemilik** di bawah formulir. Setiap konfirmasi menambah satu baris. Daftar ini hanya simulasi dan bisa dilihat oleh siapa pun yang memakai profil browser yang sama.
 
-[src/guests.ts](src/guests.ts) menyimpan RSVP di `localStorage` dengan kunci `undangan.aan.rsvp.v1`. Gunakan alamat situs yang sama, termasuk port, untuk melihat kembali data setelah halaman dimuat ulang. Menghapus data situs akan menghapus daftar RSVP. Ucapan hanya tampil di tab pengirim sampai halaman dimuat ulang. Kedua formulir tidak mengirim data secara online.
+[src/guests.ts](src/guests.ts) menyimpan RSVP di `localStorage` dengan kunci `undangan.aan.rsvp.v1`. [src/guestbook.ts](src/guestbook.ts) menyimpan nama, ucapan, dan kode penulis di `undangan.aan.guestbook.v1`. Kedua formulir hanya memakai penyimpanan lokal. Gunakan profil browser, perangkat, dan alamat situs yang sama, termasuk port, untuk membuka kembali data. Menghapus data situs akan menghapus kedua daftar.
+
+Untuk mencoba buku ucapan, simpan satu ucapan lalu pilih nama bertanda **Anda**. Buka **Kode penulis** dan catat kodenya. Pilih **Ganti ke penulis baru** untuk mencoba penulis lain, termasuk dengan nama yang sama. Nama yang berbeda otomatis mendapat kode baru. Untuk kembali, masukkan kode sebelumnya di browser yang sama.
+
+Dalam mode **Tamu**, hanya ucapan dengan kode aktif yang dapat dibuka. **Demo pemilik** mengizinkan semua nama dibuka satu per satu dan otomatis berakhir saat halaman dimuat ulang. Siapa pun dapat mengaktifkannya. Ini hanya simulasi tampilan dengan data teks biasa. Jangan gunakan untuk data pribadi.
 
 ## Cerita dan galeri
 

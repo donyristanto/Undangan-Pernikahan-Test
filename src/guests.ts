@@ -1,6 +1,6 @@
 import type { wedding } from './config'
+import { setupGuestbook } from './guestbook'
 
-type Wish = { name: string, message: string }
 type Rsvp = { name: string, attendance: string }
 type FormResult = { ok: boolean, message: string }
 
@@ -43,17 +43,6 @@ function showRsvps(entries: Rsvp[] | null) {
     row.insertCell().textContent = entry.name
     row.insertCell().textContent = entry.attendance
   }
-}
-
-// Hanya memperbarui tampilan di tab ini. Tidak ada penyimpanan atau permintaan jaringan.
-function displayWish({ name, message }: Wish) {
-  const entry = document.createElement('li')
-  const author = document.createElement('h3')
-  const text = document.createElement('p')
-  author.textContent = name
-  text.textContent = message
-  entry.append(author, text)
-  document.querySelector('.wishes')!.prepend(entry)
 }
 
 function setupForm(form: HTMLFormElement, onValid: () => FormResult) {
@@ -124,13 +113,11 @@ export function setupGuestForms({ name, attendance }: typeof wedding.rsvp) {
     }
   })
 
-  setupForm(wishes, () => {
-    displayWish({
-      name: wishes.querySelector('input')!.value.trim(),
-      message: wishes.querySelector('textarea')!.value.trim(),
-    })
-    return { ok: true, message: 'Ucapan tampil sementara di halaman Anda. Ucapan tidak disimpan online.' }
-  })
+  const saveWish = setupGuestbook()
+  setupForm(wishes, () => saveWish(
+    wishes.querySelector('input')!.value.trim(),
+    wishes.querySelector('textarea')!.value.trim(),
+  ))
 
   document.querySelector<HTMLElement>('#rsvp')!.hidden = false
   document.querySelector<HTMLElement>('#ucapan')!.hidden = false
