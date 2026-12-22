@@ -1,6 +1,9 @@
 import { wedding } from './config'
 import { showEvent } from './event'
 import { showGallery } from './gallery'
+import { startMusic } from './music'
+import { setupGuestForms } from './guests'
+import { animateGarden } from './garden'
 
 const cover = document.querySelector<HTMLElement>('#cover')
 const openButton = document.querySelector<HTMLButtonElement>('#open-invitation')
@@ -18,6 +21,7 @@ const couple = `${wedding.groom} & ${wedding.bride}`
 document.title = `Undangan Pernikahan ${couple}`
 groom.textContent = wedding.groom
 bride.textContent = wedding.bride
+animateGarden()
 
 for (const role of ['groom', 'bride'] as const) {
   const profile = document.querySelector(`#profile-${role}`)!
@@ -26,6 +30,7 @@ for (const role of ['groom', 'bride'] as const) {
   const { photo, family } = wedding.profiles[role]
 
   profile.querySelector('h3')!.textContent = wedding[role]
+  document.querySelector(`#closing-${role}`)!.textContent = wedding[role]
   familyLine.textContent = family.trim()
   familyLine.hidden = !family.trim()
 
@@ -64,6 +69,8 @@ function revealOnScroll() {
 openButton.addEventListener('click', async () => {
   openButton.disabled = true
   cover.classList.add('is-opening')
+  // Panggil langsung dalam klik pengguna, sebelum menunggu animasi sampul.
+  startMusic(wedding.music)
 
   // Gerakan joglo berakhir paling akhir. CSS meniadakannya saat gerakan dikurangi.
   // Tetap buka undangan jika animasi dibatalkan di tengah jalan.
@@ -74,6 +81,10 @@ openButton.addEventListener('click', async () => {
   showEvent(wedding.event)
   document.querySelector<HTMLElement>('#cerita')!.hidden = false
   showGallery(wedding.gallery)
+  setupGuestForms(wedding.rsvp)
+  document.querySelector('footer')!.hidden = false
   revealOnScroll()
-  content.focus({ preventScroll: true })
+  if (!document.activeElement?.closest('.music')) {
+    content.focus({ preventScroll: true })
+  }
 }, { once: true })
