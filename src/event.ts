@@ -44,36 +44,46 @@ function startCountdown(target: number, status: HTMLElement) {
   tick()
 }
 
-export function showEvent({ date, akad, reception, venue, address }: typeof wedding.event) {
+function formatTime(time: string) {
+  return `${time.replace(':', '.')} WIB`
+}
+
+export function showEvent({ date, startTime, akad, reception, venue, address }: typeof wedding.event) {
   const section = document.querySelector<HTMLElement>('#acara')!
   section.querySelector('.venue h3')!.textContent = venue
   section.querySelector('.venue p')!.textContent = address
   const map = section.querySelector<HTMLAnchorElement>('.venue__link')!
-  const destination = `${venue.replace(/\s+/g, ' ')}, ${address}`
+  const destination = `${venue.replace(/\s+/g, ' ')}, ${address.replace(/\.$/, '')}`
   map.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(destination)
 
   const hasDate = validDate(date)
-  const hasTime = clockTime.test(akad) || clockTime.test(reception)
-  if (hasDate || hasTime) {
+  const hasTime = clockTime.test(startTime)
+  const hasSchedule = clockTime.test(akad) || clockTime.test(reception)
+  if (hasDate || hasTime || hasSchedule) {
     section.querySelector('#event-title')!.textContent = 'Jadwal Acara'
-    section.querySelector<HTMLElement>('.event__times')!.hidden = false
   }
-  if (clockTime.test(akad)) section.querySelector('#akad-time')!.textContent = `${akad} WIB`
-  if (clockTime.test(reception)) section.querySelector('#reception-time')!.textContent = `${reception} WIB`
+  if (hasTime) {
+    const time = section.querySelector<HTMLTimeElement>('#event-time')!
+    time.dateTime = startTime
+    time.textContent = `Pukul ${formatTime(startTime)}`
+    time.hidden = false
+  }
+  if (hasSchedule) {
+    section.querySelector<HTMLElement>('.event__times')!.hidden = false
+    if (clockTime.test(akad)) section.querySelector('#akad-time')!.textContent = formatTime(akad)
+    if (clockTime.test(reception)) section.querySelector('#reception-time')!.textContent = formatTime(reception)
+  }
   section.hidden = false
   const dateLine = section.querySelector('.event__date')!
   if (!hasDate) {
-    if (hasTime) dateLine.textContent = 'Tanggal menyusul.'
+    if (hasTime || hasSchedule) dateLine.textContent = 'Tanggal menyusul.'
     return
   }
 
-  // Tanpa jam akad, hitung hingga pergantian hari di Wlingi (WIB).
-  const midnight = Date.parse(`${date}T00:00:00+07:00`)
-  dateLine.textContent = jakartaDate.format(midnight)
-  const status = section.querySelector<HTMLElement>('[role="status"]')!
-  if (akad && !clockTime.test(akad)) {
-    status.textContent = 'Hitung mundur akan dimulai setelah jam akad dikonfirmasi.'
-    return
-  }
-  startCountdown(akad ? Date.parse(`${date}T${akad}:00+07:00`) : midnight, status)
+  dateLine.textContent = jakartaDate.format(new Date(date))
+  if (!hasTime) return
+
+  // WIB selalu UTC+7, terlepas dari zona waktu perangkat tamu.
+  const target = Date.parse(`${date}T${startTime}:00+07:00`)
+  startCountdown(target, section.querySelector<HTMLElement>('[role="status"]')!)
 }
