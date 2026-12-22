@@ -32,6 +32,19 @@ Salam dan monogram AAN ada di [index.html](index.html). [src/main.ts](src/main.t
 
 Untuk mengganti ilustrasi, timpa [public/joglo.webp](public/joglo.webp) dengan gambar WebP berasio 3:2. Gunakan gambar dengan ruang kosong di tengah atas agar teks mudah dibaca.
 
+## Jadwal, lokasi, dan hitung mundur
+
+Edit bagian `wedding.event` di [src/config.ts](src/config.ts). Kosongkan nilai yang belum ditentukan dengan `''`.
+
+| Properti | Format |
+| --- | --- |
+| `date` | Tanggal akad dan resepsi dalam format `YYYY-MM-DD` |
+| `akad` | Jam mulai akad dalam format 24 jam `HH:mm` WIB |
+| `reception` | Jam mulai resepsi dalam format 24 jam `HH:mm` WIB |
+| `venue` dan `address` | Nama tempat dan alamat lengkap untuk tampilan dan tombol **Lihat Lokasi** |
+
+[src/event.ts](src/event.ts) memakai zona waktu Asia/Jakarta (WIB). Jika hanya tanggal yang diisi, hitung mundur menuju awal hari pernikahan. Setelah jam akad diisi, hitung mundur menuju jam tersebut. Tanggal kosong atau tidak valid menampilkan pesan tunggu. Saat target tercapai, penghitung berhenti.
+
 <details>
 <summary>Prompt ilustrasi contoh dari ImageGen bawaan</summary>
 
