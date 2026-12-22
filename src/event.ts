@@ -49,7 +49,8 @@ export function showEvent({ date, akad, reception, venue, address }: typeof wedd
   section.querySelector('.venue h3')!.textContent = venue
   section.querySelector('.venue p')!.textContent = address
   const map = section.querySelector<HTMLAnchorElement>('.venue__link')!
-  map.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${venue}, ${address}`)
+  const destination = `${venue.replace(/\s+/g, ' ')}, ${address}`
+  map.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(destination)
 
   const hasDate = validDate(date)
   const hasTime = clockTime.test(akad) || clockTime.test(reception)
