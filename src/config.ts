@@ -12,6 +12,14 @@ export const wedding = {
     akad: '',      // HH:mm WIB (24 jam)
     reception: '', // HH:mm WIB (24 jam)
     venue: 'SMK PGRI WLINGI Kampus 2',
-    address: 'W868+72G, Ngambak, Beru, Kec. Wlingi, Kabupaten Blitar, Jawa Timur 66184',
+    address: 'Ngambak, Beru, Kec. Wlingi, Kabupaten Blitar, Jawa Timur',
   },
+  // Simpan foto di public/galeri/. Contoh src: '/galeri/foto-01.webp'.
+  // Isi alt dengan deskripsi foto. Entri kosong memakai ilustrasi sementara.
+  gallery: [
+    { src: '', alt: '' },
+    { src: '', alt: '' },
+    { src: '', alt: '' },
+    { src: '', alt: '' },
+  ],
 }

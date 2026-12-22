@@ -51,14 +51,24 @@ export function showEvent({ date, akad, reception, venue, address }: typeof wedd
   const map = section.querySelector<HTMLAnchorElement>('.venue__link')!
   map.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${venue}, ${address}`)
 
+  const hasDate = validDate(date)
+  const hasTime = clockTime.test(akad) || clockTime.test(reception)
+  if (hasDate || hasTime) {
+    section.querySelector('#event-title')!.textContent = 'Jadwal Acara'
+    section.querySelector<HTMLElement>('.event__times')!.hidden = false
+  }
   if (clockTime.test(akad)) section.querySelector('#akad-time')!.textContent = `${akad} WIB`
   if (clockTime.test(reception)) section.querySelector('#reception-time')!.textContent = `${reception} WIB`
   section.hidden = false
-  if (!validDate(date)) return
+  const dateLine = section.querySelector('.event__date')!
+  if (!hasDate) {
+    if (hasTime) dateLine.textContent = 'Tanggal menyusul.'
+    return
+  }
 
   // Tanpa jam akad, hitung hingga pergantian hari di Wlingi (WIB).
   const midnight = Date.parse(`${date}T00:00:00+07:00`)
-  section.querySelector('.event__date')!.textContent = jakartaDate.format(midnight)
+  dateLine.textContent = jakartaDate.format(midnight)
   const status = section.querySelector<HTMLElement>('[role="status"]')!
   if (akad && !clockTime.test(akad)) {
     status.textContent = 'Hitung mundur akan dimulai setelah jam akad dikonfirmasi.'
