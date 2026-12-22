@@ -1,6 +1,6 @@
 # Undangan Pernikahan Jawa
 
-Pratinjau statis dengan Vite, TypeScript, HTML, dan CSS. Tahap awal ini menampilkan nama mempelai, tanggal akad, dan ilustrasi joglo. Fitur interaktif dan penyimpanan data tamu belum tersedia.
+Undangan pernikahan bernuansa Jawa dengan Vite, TypeScript, HTML, dan CSS. Sampul menampilkan nama mempelai serta transisi tombol buka undangan. Bagian dalam masih berupa placeholder.
 
 ## Menjalankan proyek
 
@@ -21,11 +21,10 @@ Edit [src/config.ts](src/config.ts) dan simpan perubahan.
 
 | Properti | Isi |
 | --- | --- |
-| `groom` | Nama panggilan mempelai pria |
-| `bride` | Nama panggilan mempelai wanita |
-| `akad` | Tanggal dan jam akad dalam format ISO 8601, misalnya `2027-12-26T08:00:00+07:00` untuk pukul 08.00 WIB |
+| `groom` | Nama mempelai pria |
+| `bride` | Nama mempelai wanita |
 
-[index.html](index.html) memuat struktur halaman. [src/main.ts](src/main.ts) mengisi nama dan memformat tanggal dalam zona waktu Jakarta. [src/style.css](src/style.css) mengatur warna, tipografi, dan tata letak. Vite menyertakan font dari Fontsource saat build.
+[index.html](index.html) memuat sampul dan placeholder. [src/main.ts](src/main.ts) mengisi nama serta menangani tombol buka. [src/style.css](src/style.css) mengatur sampul, responsivitas, dan animasinya. Preferensi pengurangan gerakan dihormati.
 
 Untuk mengganti ilustrasi, timpa [public/joglo.webp](public/joglo.webp) dengan gambar WebP berasio 3:2. Gunakan gambar dengan ruang kosong di tengah atas agar teks mudah dibaca.
 

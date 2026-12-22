@@ -4,19 +4,47 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#fff0df" />
+    <meta name="description" content="Undangan pernikahan Anif Fakturesa Ravael dan Anindita Nafisah Farras Putri." />
     <title>Undangan Pernikahan</title>
     <link rel="stylesheet" href="/src/style.css" />
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
-    <main class="invitation">
-      <p class="intro" lang="en">The Wedding of</p>
-      <h1>
-        <span id="groom"></span>
-        <span class="ampersand">&amp;</span>
-        <span id="bride"></span>
-      </h1>
-      <time></time>
+    <main>
+      <section class="cover" id="cover" aria-labelledby="cover-title">
+        <div class="cover__card">
+          <p class="cover__eyebrow" lang="en">The Wedding Invitation</p>
+          <h1 class="cover__title" id="cover-title">Undangan Pernikahan</h1>
+          <span class="cover__ornament" aria-hidden="true">❧</span>
+          <p class="cover__names">
+            <span id="groom"></span>
+            <span class="cover__ampersand" aria-hidden="true">&amp;</span>
+            <span id="bride"></span>
+          </p>
+          <button class="cover__button" id="open-invitation" type="button">
+            <span aria-hidden="true">✦</span>
+            Buka Undangan
+            <span aria-hidden="true">✦</span>
+          </button>
+          <p class="cover__note">Dengan penuh kebahagiaan, kami mengundang Anda</p>
+        </div>
+      </section>
+
+      <section
+        class="invitation-content"
+        id="invitation-content"
+        tabindex="-1"
+        aria-hidden="true"
+        aria-label="Konten undangan"
+      >
+        <p class="invitation-content__ornament" aria-hidden="true">❧</p>
+        <p>Terima kasih telah membuka undangan kami.</p>
+        <p class="invitation-content__names">
+          Anif Fakturesa Ravael <span aria-hidden="true">&amp;</span>
+          Anindita Nafisah Farras Putri
+        </p>
+        <p class="invitation-content__note">Bagian undangan selanjutnya segera hadir.</p>
+      </section>
     </main>
   </body>
 </html>
