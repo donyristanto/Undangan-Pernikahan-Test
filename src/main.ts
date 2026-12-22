@@ -27,7 +27,7 @@ for (const role of ['groom', 'bride'] as const) {
   const profile = document.querySelector(`#profile-${role}`)!
   const portrait = profile.querySelector('img')!
   const familyLine = profile.querySelector<HTMLElement>('.profile__family')!
-  const { photo, family } = wedding.profiles[role]
+  const { photo, alt, family } = wedding.profiles[role]
 
   profile.querySelector('h3')!.textContent = wedding[role]
   document.querySelector(`#closing-${role}`)!.textContent = wedding[role]
@@ -43,7 +43,7 @@ for (const role of ['groom', 'bride'] as const) {
 
   if (photo.trim()) {
     portrait.addEventListener('error', showIllustration, { once: true })
-    portrait.alt = `Foto ${wedding[role]}`
+    portrait.alt = alt.trim() || `Foto ${wedding[role]}`
     portrait.src = photo.trim()
   } else {
     showIllustration()

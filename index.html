@@ -10,6 +10,21 @@
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
+    <aside class="music" aria-label="Musik undangan" hidden>
+      <audio id="wedding-audio" preload="none" loop></audio>
+      <div class="music__info" id="music-status" role="status" aria-atomic="true">
+        <strong></strong>
+        <span></span>
+      </div>
+      <button type="button" aria-controls="wedding-audio" aria-describedby="music-status">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+          <path class="music__play" d="M6 3.8a1 1 0 0 1 1.52-.86l14 8.2a1 1 0 0 1 0 1.72l-14 8.2A1 1 0 0 1 6 20.2Z"/>
+          <path class="music__pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/>
+        </svg>
+        <span class="music__action" aria-hidden="true"></span>
+      </button>
+    </aside>
+
     <main>
       <section class="cover" id="cover" aria-labelledby="cover-title">
         <div class="cover__garden" aria-hidden="true">
@@ -61,22 +76,6 @@
           </svg>
         </a>
       </section>
-
-      <aside class="music" aria-label="Musik undangan" hidden>
-        <audio preload="none" loop></audio>
-        <button type="button" aria-label="Musik" aria-describedby="music-status">
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
-            <path class="music__notes" d="M9 17V6l11-3v11M9 10l11-3M9 17a3.5 2.7 0 1 1-7 0 3.5 2.7 0 1 1 7 0Zm11-3a3.5 2.7 0 1 1-7 0 3.5 2.7 0 1 1 7 0Z"/>
-            <path class="music__slash" d="M3 3l18 18"/>
-            <path class="music__play" d="M7 4.5 19 12 7 19.5Z"/>
-            <path class="music__pause" d="M8 5v14m8-14v14"/>
-          </svg>
-        </button>
-        <div class="music__info" id="music-status" role="status">
-          <strong></strong>
-          <span></span>
-        </div>
-      </aside>
 
       <section class="profiles" id="mempelai" aria-labelledby="profiles-title" tabindex="-1" hidden>
         <div class="profiles__paper">
