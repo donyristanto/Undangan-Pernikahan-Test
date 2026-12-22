@@ -506,3 +506,153 @@ body, h1, p { margin: 0; }
   .opening__message { font-size: 1rem; line-height: 1.2; }
   .monogram { font-size: 1.7rem; }
 }
+
+/* Jadwal dan lokasi */
+.event {
+  text-align: center;
+  background: url('/serat.svg'), var(--paper);
+  border-top: 4px double #bd8747;
+}
+
+.event__details {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(2.5rem, 6svh, 5rem) 6%;
+}
+
+.event__details::before, .event__details::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: -1;
+  width: 25%;
+  background: var(--scene) left center / 440% 100% no-repeat;
+  mask-image: linear-gradient(to right, black 45%, transparent);
+}
+
+.event__details::after {
+  inset: 0 0 0 auto;
+  background-position: right center;
+  mask-image: linear-gradient(to left, black 45%, transparent);
+}
+
+.event h2, .countdown h3 {
+  margin: 0;
+  font: 400 clamp(2.5rem, 5.2vw, 3.8rem)/1.2 'Pinyon Script', cursive;
+}
+
+.event__date {
+  margin: .55rem auto 0;
+  font-size: clamp(1.2rem, 2.3vw, 1.65rem);
+  color: #744316;
+}
+
+.event__times {
+  margin: 2rem auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  max-width: min(55vw, 36rem);
+  border-block: 1px solid #b3854c99;
+  padding-block: 1.5rem;
+}
+
+.event__times > div + div { border-left: 1px solid #b3854c99; }
+.event__times > div { padding-inline: .4rem; }
+
+.event svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-width: 1.6;
+}
+
+.event__times svg { width: 2.65rem; color: #945b22; }
+
+.event__details h3 {
+  margin: .25rem auto;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.event__times p, .venue p, .countdown p {
+  font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+  line-height: 1.4;
+  color: #49291f;
+  text-wrap: balance;
+}
+
+.venue {
+  max-width: min(55vw, 33rem);
+  margin: auto;
+  text-wrap: balance;
+}
+
+.venue h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); }
+
+.venue__link {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 3.2rem;
+  margin-top: 1.3rem;
+  padding: .7rem 1.8rem;
+  background: linear-gradient(#872335, #5e1120);
+  color: #fff5e0;
+  font-size: 1.2rem;
+  text-decoration: none;
+  border-radius: 2rem;
+  outline: 1px solid #ddb87b;
+  outline-offset: -4px;
+  box-shadow: 0 4px 10px #621e1536;
+}
+
+.venue__link:hover { background: #801c30; }
+.venue__link:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+
+.countdown {
+  padding: 2.25rem 6%;
+  border-block: 4px double #d1a25a;
+  background:
+    radial-gradient(ellipse, #610f21 35%, #590d20b8),
+    url('/kawung.svg') center / 3.25rem, #450e1c;
+  color: #ffebc2;
+}
+
+.countdown h3 { font-size: clamp(2rem, 4vw, 2.8rem); }
+.countdown p { margin-top: .6rem; color: #fff6e9; }
+
+.countdown__clock {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 1.25rem auto 0;
+  max-width: 31rem;
+  font-size: 1.1rem;
+}
+
+.countdown__clock span + span { border-left: 1px solid #d1a25a88; }
+
+.countdown__clock b {
+  display: block;
+  font-size: clamp(1.85rem, 6vw, 2.8rem);
+  font-weight: 500;
+  line-height: 1.1;
+  color: #fff6e9;
+}
+
+@media (max-width: 46rem) {
+  .event__details { padding-block: 5rem; }
+  .event__details::before, .event__details::after {
+    width: 100%;
+    background: var(--scene) top center / 100% auto no-repeat;
+    mask-image: linear-gradient(black, transparent min(8rem, 28vw));
+  }
+  .event__details::after {
+    background-position: bottom center;
+    background-size: 140% auto;
+    mask-image: linear-gradient(to top, black, transparent 5rem);
+  }
+  .event__times, .venue { max-width: 32rem; }
+  .event__times p { font-size: 1.05rem; }
+}

@@ -76,6 +76,53 @@
           </div>
         </div>
       </section>
+
+      <section class="event" id="acara" aria-labelledby="event-title" hidden>
+        <div class="event__details">
+          <h2 id="event-title">Jadwal Acara</h2>
+          <p class="event__date">Tanggal acara belum ditentukan</p>
+          <div class="event__times">
+            <div>
+              <svg aria-hidden="true" viewBox="0 0 48 48">
+                <circle cx="16" cy="29" r="12"/>
+                <circle cx="32" cy="29" r="12"/>
+                <path d="m17 7 3-4h8l3 4-7 8-7-8Zm0 0h14m-9-4-1 4 3 8 3-8-1-4"/>
+              </svg>
+              <h3>Akad Nikah</h3>
+              <p id="akad-time">Jam menyusul</p>
+            </div>
+            <div>
+              <svg aria-hidden="true" viewBox="0 0 48 48">
+                <path d="M3 24q12-3 16-15h10q4 12 16 15H3Zm10-5h22M18 5l1 4m11-4-1 4M6 41h36M9 24v17m30-17v17M16 24v17m16-17v17M19 37h10m-8-4h6M24 24v3"/>
+                <circle cx="24" cy="29" r="2"/>
+              </svg>
+              <h3>Resepsi</h3>
+              <p id="reception-time">Jam menyusul</p>
+            </div>
+          </div>
+          <div class="venue">
+            <h3></h3>
+            <p></p>
+            <a class="venue__link" target="_blank" rel="noopener noreferrer">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21">
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              Lihat Lokasi
+            </a>
+          </div>
+        </div>
+        <div class="countdown">
+          <h3>Menghitung Hari</h3>
+          <p role="status">Hitung mundur akan dimulai setelah tanggal acara ditentukan.</p>
+          <div class="countdown__clock" role="timer" hidden>
+            <span><b></b>Hari</span>
+            <span><b></b>Jam</span>
+            <span><b></b>Menit</span>
+            <span><b></b>Detik</span>
+          </div>
+        </div>
+      </section>
     </main>
   </body>
 </html>

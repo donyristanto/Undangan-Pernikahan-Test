@@ -1,4 +1,5 @@
 import { wedding } from './config'
+import { showEvent } from './event'
 
 const cover = document.querySelector<HTMLElement>('#cover')
 const openButton = document.querySelector<HTMLButtonElement>('#open-invitation')
@@ -53,5 +54,6 @@ openButton.addEventListener('click', async () => {
   cover.hidden = true
   content.inert = false
   profiles.hidden = false
+  showEvent(wedding.event)
   content.focus({ preventScroll: true })
 }, { once: true })
