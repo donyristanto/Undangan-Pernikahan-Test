@@ -1015,6 +1015,50 @@ body, h1, p { margin: 0; }
 .guest-result:empty { margin-top: -1rem; }
 :is(.rsvp, .guestbook) [aria-invalid="true"] { box-shadow: inset 0 0 0 2px #a42a31; }
 
+.rsvp-demo {
+  margin: 1.75rem auto 0;
+  border-top: 1px solid #d6a76570;
+  padding-top: .75rem;
+}
+
+.rsvp-demo summary {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .6rem;
+  min-height: 3rem;
+  color: var(--light-gold);
+  cursor: pointer;
+  list-style: none;
+  scroll-margin-top: 4.5rem;
+}
+
+.rsvp-demo summary::-webkit-details-marker { display: none; }
+.rsvp-demo summary:focus-visible { outline: 2px solid var(--light-gold); outline-offset: 2px; }
+.rsvp-demo[open] summary svg { transform: rotate(180deg); }
+
+.rsvp-demo__paper {
+  margin-top: .75rem;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 3px double var(--gold);
+  background: var(--stationery);
+  color: var(--ink);
+}
+
+.rsvp-demo__paper > p:first-child {
+  margin-inline: auto;
+  max-width: 32em;
+  font-size: 1.06rem;
+  text-wrap: balance;
+}
+
+.rsvp-demo__status { margin-top: .85rem; color: var(--maroon); }
+.rsvp-demo table { width: 100%; margin-top: 1rem; border-collapse: collapse; text-align: left; }
+.rsvp-demo :is(th, td) { padding: .6rem 0; border-top: 1px solid #b3854c70; }
+.rsvp-demo th { color: var(--maroon); font-weight: 500; }
+.rsvp-demo td:first-child { overflow-wrap: anywhere; }
+.rsvp-demo :is(th, td):last-child { padding-left: .75rem; text-align: right; white-space: nowrap; }
+
 .guestbook {
   background:
     linear-gradient(#f2dfbff2, #f5e5cceb), url('/kawung.svg') center / 3.6rem, #ecd3af;
@@ -1097,11 +1141,8 @@ body, h1, p { margin: 0; }
   .guestbook__paper { max-width: 31rem; }
   .guestbook__body { background: none; gap: 2rem; }
   .wishes::before { width: 5rem; }
-  .rsvp form, .guestbook__body {
-    grid-template-columns: minmax(0, 1fr);
-    max-width: 29rem;
-    margin-inline: auto;
-  }
+  .rsvp__inner { max-width: 29rem; }
+  .rsvp form, .guestbook__body { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 24rem) {

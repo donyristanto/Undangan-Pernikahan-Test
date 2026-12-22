@@ -50,9 +50,9 @@ Edit bagian `wedding.event` di [src/config.ts](src/config.ts). Kosongkan nilai y
 
 Musik mulai saat tamu menekan **Buka Undangan** dan otomatis berulang setiap kali selesai. Gunakan tombol di kanan atas untuk menjeda, melanjutkan, atau mencoba lagi jika terjadi kesalahan. Untuk mengganti lagu, ganti berkas `public/audio/dayasmara.m4a` dan sesuaikan judul, artis, serta jalur berkas di `wedding.music` pada [src/config.ts](src/config.ts).
 
-Kolom RSVP sementara mewajibkan nama dan pilihan kehadiran. Sesuaikan label dan pilihan di `wedding.rsvp`. Jika perlu menambah kolom, edit `#rsvp-form` di [index.html](index.html) dan validasinya di [src/guests.ts](src/guests.ts).
+Untuk demo, isi nama, pilih **Hadir** atau **Tidak hadir**, lalu tekan **Simpan RSVP**. Buka **Daftar RSVP · Demo pemilik** di bawah formulir. Setiap konfirmasi menambah satu baris. Daftar ini hanya simulasi dan bisa dilihat oleh siapa pun yang memakai profil browser yang sama.
 
-Kedua formulir masih simulasi. Jawaban RSVP tidak dikirim. Ucapan hanya tampil di tab pengirim sampai halaman dimuat ulang. Sebelum undangan dibagikan, tetapkan kolom RSVP dan hubungkan kedua formulir di `setupGuestForms` ke layanan penyimpanan jika data perlu disimpan. Untuk menampilkan ucapan bersama, muat juga daftar ucapan dari layanan tersebut.
+[src/guests.ts](src/guests.ts) menyimpan RSVP di `localStorage` dengan kunci `undangan.aan.rsvp.v1`. Gunakan alamat situs yang sama, termasuk port, untuk melihat kembali data setelah halaman dimuat ulang. Menghapus data situs akan menghapus daftar RSVP. Ucapan hanya tampil di tab pengirim sampai halaman dimuat ulang. Kedua formulir tidak mengirim data secara online.
 
 ## Cerita dan galeri
 

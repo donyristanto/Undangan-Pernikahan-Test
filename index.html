@@ -170,7 +170,10 @@
       <section class="rsvp" id="rsvp" aria-labelledby="rsvp-title" tabindex="-1" hidden>
         <div class="rsvp__inner" data-reveal>
           <h2 class="section-title" id="rsvp-title">Konfirmasi Kehadiran</h2>
-          <p class="guest-note" id="rsvp-note">Simulasi RSVP. Jawaban Anda tidak dikirim atau disimpan.</p>
+          <p class="guest-note" id="rsvp-note">
+            Nama dan jawaban Anda hanya tersimpan di browser pada perangkat ini
+            dan tidak dikirim secara online.
+          </p>
           <form id="rsvp-form" aria-labelledby="rsvp-title" aria-describedby="rsvp-note" autocomplete="off">
             <label>
               <span id="rsvp-name-label"></span>
@@ -180,9 +183,27 @@
               <span id="attendance-label"></span>
               <select id="attendance" required></select>
             </label>
-            <button class="invitation-link" type="submit">Konfirmasi</button>
+            <button class="invitation-link" type="submit">Simpan RSVP</button>
             <p class="guest-result" role="status"></p>
           </form>
+          <details class="rsvp-demo">
+            <summary>
+              Daftar RSVP · Demo pemilik
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="m3 6 5 5 5-5"/>
+              </svg>
+            </summary>
+            <div class="rsvp-demo__paper">
+              <p>Ini hanya simulasi. Siapa pun yang membuka undangan di browser ini dapat melihat daftar berikut.</p>
+              <p class="rsvp-demo__status" role="status"></p>
+              <table aria-label="Daftar RSVP lokal" hidden>
+                <thead>
+                  <tr><th scope="col">Nama</th><th scope="col">Kehadiran</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </details>
         </div>
       </section>
 
