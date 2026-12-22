@@ -1,5 +1,5 @@
 import { wedding } from './config'
-import { showEvent } from './event'
+import { renderEvent } from './event'
 import { showGallery } from './gallery'
 import { startMusic } from './music'
 import { setupGuestForms } from './guests'
@@ -71,6 +71,8 @@ openButton.addEventListener('click', async () => {
   cover.classList.add('is-opening')
   // Panggil langsung dalam klik pengguna, sebelum menunggu animasi sampul.
   startMusic(wedding.music)
+  // Siapkan ringkasan sebelum salam mulai muncul agar posisinya tidak bergeser.
+  renderEvent(wedding.event)
 
   // Gerakan joglo berakhir paling akhir. CSS meniadakannya saat gerakan dikurangi.
   // Tetap buka undangan jika animasi dibatalkan di tengah jalan.
@@ -78,7 +80,7 @@ openButton.addEventListener('click', async () => {
   cover.hidden = true
   content.inert = false
   profiles.hidden = false
-  showEvent(wedding.event)
+  document.querySelector<HTMLElement>('#acara')!.hidden = false
   document.querySelector<HTMLElement>('#cerita')!.hidden = false
   showGallery(wedding.gallery)
   setupGuestForms(wedding.rsvp)
