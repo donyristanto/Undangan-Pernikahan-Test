@@ -879,42 +879,45 @@ body, h1, p { margin: 0; }
 }
 
 .music button {
-  display: grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  border: 3px double #e9c68e;
-  border-radius: 50%;
+  --disc: #ffe5ad;
+  --rim: #8e5623;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  min-height: 3.25rem;
+  padding: 0;
+  border: 4px double var(--rim);
+  border-radius: 99px;
   background:
-    radial-gradient(circle, #641526 28%, #64152608 70%),
-    url('/kawung.svg') center / 2.7rem, var(--maroon);
-  color: #fff0d1;
+    radial-gradient(ellipse, var(--disc) 34%, transparent 78%),
+    url('/kawung.svg') center / 2.75rem, var(--disc);
+  color: var(--maroon);
   box-shadow: 0 2px 8px #38121b40;
+  font: inherit;
+  font-size: 1.1rem;
   cursor: pointer;
 }
 
+.music:is([data-state="playing"], [data-state="loading"]) button {
+  --disc: var(--maroon);
+  --rim: #f1c881;
+  color: #fff5dc;
+}
+
 .music button:focus-visible {
-  outline: 3px solid #fff1d8;
-  box-shadow: 0 0 0 6px var(--maroon);
+  outline: 2px solid white;
+  box-shadow: 0 0 0 4px var(--maroon);
 }
 
-.music svg {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.65;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.music__pause, .music__play, .music__slash,
-.music:is([data-state="playing"], [data-state="paused"]) .music__notes { display: none; }
-.music[data-state="playing"] .music__pause { display: block; stroke-width: 3; }
-.music[data-state="paused"] .music__play { display: block; fill: currentColor; }
-.music:is([data-state="missing"], [data-state="error"]) .music__slash { display: block; }
+.music button:disabled { cursor: default; opacity: .7; }
+.music__action, .music__pause,
+.music:is([data-state="playing"], [data-state="loading"]) .music__play { display: none; }
+.music:is([data-state="playing"], [data-state="loading"]) .music__pause { display: block; }
 
 .music__info {
   position: absolute;
-  right: 3.6rem;
+  right: 3.85rem;
   top: 0;
   width: min(16rem, 100vw - 5.5rem);
   padding: .65rem 1rem;
@@ -932,9 +935,65 @@ body, h1, p { margin: 0; }
 .music__info span { color: #593c2e; }
 .music.show-info .music__info { opacity: 1; }
 
-@media (max-height: 40rem) {
-  .music:not(:focus-within) .music__info { width: max-content; max-width: calc(100vw - 5.5rem); padding: .45rem .7rem; }
-  .music:not(:focus-within) .music__info strong { display: none; }
+/* Di HP, sisakan satu baris di atas halaman untuk pemutar dan tujuan tautan. */
+@media (max-width: 64rem), (pointer: coarse) {
+  html:has(.music:not([hidden])) {
+    --music-height: calc(4rem + env(safe-area-inset-top));
+    scroll-padding-top: var(--music-height);
+  }
+
+  .music {
+    position: sticky;
+    inset: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    min-height: var(--music-height);
+    padding: calc(.375rem + env(safe-area-inset-top)) max(4vw, env(safe-area-inset-right))
+      .375rem max(4vw, env(safe-area-inset-left));
+    border-bottom: 3px double var(--gold);
+    background:
+      linear-gradient(90deg, #fff4dded 0% 46%, #fff4dd99 80%),
+      url('/kawung.svg') center / 2.75rem, #fff0ce;
+  }
+
+  .music__info {
+    position: static;
+    width: auto;
+    border: none;
+    padding: 0;
+    line-height: 1.18;
+    background: none;
+    box-shadow: none;
+    opacity: 1;
+  }
+
+  .music__info strong { font-size: clamp(1rem, 4.6vw, 1.2rem); }
+  .music__info span { font-size: 1rem; }
+  .music button {
+    width: auto;
+    min-width: 6rem;
+    min-height: 2.875rem;
+    padding-inline: .75rem;
+    gap: .35rem;
+    flex: none;
+  }
+  .music svg { width: 1.25rem; }
+  .music__action { display: inline; }
+  .music[data-state="missing"] button { display: none; }
+
+  html:has(.music:not([hidden])) :is(.invitation-content, .footer) {
+    min-height: calc(100dvh - var(--music-height));
+  }
+
+  @media (max-height: 40rem) and (orientation: portrait) {
+    .invitation-content { padding-block: 7svh min(32svh, 55vw); }
+  }
+
+  @media (max-height: 25rem) and (orientation: landscape) {
+    .invitation-content { padding-block: 2svh 37svh; }
+  }
 }
 
 /* Konfirmasi kehadiran dan buku ucapan */

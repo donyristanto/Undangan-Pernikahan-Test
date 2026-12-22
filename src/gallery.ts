@@ -1,6 +1,11 @@
-import type { wedding } from './config'
+type GalleryPhoto = {
+  src: string
+  alt: string
+  width?: number
+  height?: number
+}
 
-export function showGallery(photos: typeof wedding.gallery) {
+export function showGallery(photos: GalleryPhoto[]) {
   if (!photos.length) return
 
   const gallery = document.querySelector<HTMLElement>('#galeri')!
@@ -11,7 +16,7 @@ export function showGallery(photos: typeof wedding.gallery) {
   const counter = controls.querySelector('span')!
   let illustrations = 0
 
-  const slides = photos.map(({ src, alt }, index) => {
+  const slides = photos.map(({ src, alt, width, height }, index) => {
     const slide = document.createElement('li')
     const showIllustration = () => {
       slide.replaceChildren()
@@ -27,6 +32,11 @@ export function showGallery(photos: typeof wedding.gallery) {
     if (src.trim()) {
       const image = new Image()
       image.alt = alt.trim() || `Foto pasangan ${index + 1}`
+      // Sisakan ruang sesuai proporsi foto sebelum gambar selesai dimuat.
+      if (width && height) {
+        image.width = width
+        image.height = height
+      }
       image.loading = 'lazy'
       image.addEventListener('error', showIllustration, { once: true })
       image.src = src.trim()

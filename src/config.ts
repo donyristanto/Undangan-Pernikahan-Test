@@ -1,11 +1,19 @@
 export const wedding = {
   groom: 'Anif Fakturesa Ravael',
   bride: 'Anindita Nafisah Farras Putri',
-  // Isi photo dengan jalur gambar di public/ (misalnya '/anif.webp').
+  // Foto konsep di public/profil/. Kosongkan photo untuk memakai ilustrasi.
   // Biarkan family kosong untuk menyembunyikan keterangan keluarga.
   profiles: {
-    groom: { photo: '', family: '' },
-    bride: { photo: '', family: '' },
+    groom: {
+      photo: '/profil/anif.webp',
+      alt: 'Potret konsep Anif Fakturesa Ravael mengenakan beskap marun bersulam emas di pendopo.',
+      family: '',
+    },
+    bride: {
+      photo: '/profil/anindita.webp',
+      alt: 'Potret konsep Anindita Nafisah Farras Putri berkacamata, mengenakan kebaya marun dan ronce melati.',
+      family: '',
+    },
   },
   event: {
     date: '2031-08-17', // YYYY-MM-DD
@@ -15,13 +23,39 @@ export const wedding = {
     venue: 'SMK PGRI WLINGI\nKampus 2',
     address: 'Ngambak, Beru, Kec. Wlingi, Kabupaten Blitar, Jawa Timur.',
   },
-  // Simpan foto di public/galeri/. Contoh src: '/galeri/foto-01.webp'.
-  // Isi alt dengan deskripsi foto. Entri kosong memakai ilustrasi sementara.
+  // Foto konsep di public/galeri/. Urutan di sini mengikuti urutan geser di HP.
+  // Sesuaikan alt dan ukuran piksel saat mengganti foto. Kosongkan src untuk memakai ilustrasi.
   gallery: [
-    { src: '', alt: '' },
-    { src: '', alt: '' },
-    { src: '', alt: '' },
-    { src: '', alt: '' },
+    {
+      src: '/galeri/foto-03.webp',
+      width: 1122, height: 1402,
+      alt: 'Anindita dan Anif berjalan berdampingan di taman mengenakan busana krem gading dan jarik batik.',
+    },
+    {
+      src: '/galeri/foto-02.webp',
+      width: 1440, height: 960,
+      alt: 'Anif dan Anindita saling tersenyum di bawah bunga kamboja putih.',
+    },
+    {
+      src: '/galeri/foto-05.webp',
+      width: 1122, height: 1402,
+      alt: 'Anindita berkebaya hijau sage dan Anif berkemeja batik memandang ke arah jendela kayu.',
+    },
+    {
+      src: '/galeri/foto-01.webp',
+      width: 1122, height: 1402,
+      alt: 'Anindita dan Anif berbusana marun di depan gebyok kayu berukir.',
+    },
+    {
+      src: '/galeri/foto-06.webp',
+      width: 1122, height: 1402,
+      alt: 'Anindita menyandarkan kepala di bahu Anif dengan latar sawah dan perbukitan saat senja.',
+    },
+    {
+      src: '/galeri/foto-04.webp',
+      width: 1440, height: 960,
+      alt: 'Anindita menoleh ke arah Anif saat keduanya duduk di bangku kayu ukir di pendopo.',
+    },
   ],
   music: {
     title: 'Dayasmara',

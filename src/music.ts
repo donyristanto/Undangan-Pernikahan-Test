@@ -1,10 +1,20 @@
 import type { wedding } from './config'
 
+const states = {
+  missing: { action: 'Tidak tersedia', status: 'Musik belum tersedia' },
+  loading: { action: 'Jeda', status: 'Memuat musik…' },
+  playing: { action: 'Jeda', status: 'Sedang diputar' },
+  paused: { action: 'Putar', status: 'Musik dijeda' },
+  ended: { action: 'Putar', status: 'Lagu selesai' },
+  error: { action: 'Coba lagi', status: 'Musik gagal diputar' },
+}
+
 export function startMusic({ title, artist, src }: typeof wedding.music) {
   const player = document.querySelector<HTMLElement>('.music')!
   const audio = player.querySelector('audio')!
   const button = player.querySelector('button')!
-  const message = player.querySelector('span')!
+  const message = player.querySelector('.music__info span')!
+  const label = button.querySelector('.music__action')!
   player.querySelector('strong')!.textContent = `${title} — ${artist}`
   player.hidden = false
 
@@ -15,55 +25,67 @@ export function startMusic({ title, artist, src }: typeof wedding.music) {
     hideInfo = window.setTimeout(() => player.classList.remove('show-info'), 4000)
   }
 
-  function update(state: 'missing' | 'paused' | 'playing' | 'error', status: string) {
+  function update(state: keyof typeof states) {
+    if (player.dataset.state === state) return
+    const { action, status } = states[state]
     player.dataset.state = state
-    const labels = {
-      missing: 'Informasi musik',
-      paused: 'Putar',
-      playing: 'Jeda',
-      error: 'Coba putar kembali',
-    }
-    button.setAttribute('aria-label', `${labels[state]} ${title}`)
+    label.textContent = action
+    button.setAttribute('aria-label', `${action} — ${title}`)
     message.textContent = status
+    if (state === 'error' || state === 'missing') showInfo()
   }
 
+  button.addEventListener('focus', showInfo)
+  button.addEventListener('mouseenter', showInfo)
   button.addEventListener('keydown', event => {
     if (event.key === 'Escape') player.classList.remove('show-info')
   })
   button.addEventListener('blur', () => player.classList.remove('show-info'))
 
   if (!src.trim()) {
-    update('missing', 'Musik belum tersedia.')
-    button.addEventListener('click', showInfo)
-    showInfo()
+    button.disabled = true
+    update('missing')
     return
   }
 
-  function failed() {
-    update('error', 'Musik gagal diputar. Tekan untuk mencoba lagi.')
-    showInfo()
+  // Periksa keadaan terkini juga untuk perintah dari kontrol media perangkat
+  // dan event yang baru diproses sesudah tamu menekan tombol beberapa kali.
+  function sync() {
+    if (audio.error) return update('error')
+    if (audio.ended) return update('ended')
+    if (audio.paused) return update('paused')
+    if (audio.seeking || audio.readyState < audio.HAVE_FUTURE_DATA) return update('loading')
+    update('playing')
   }
 
-  audio.addEventListener('error', failed)
-  audio.addEventListener('playing', () => update('playing', 'Sedang diputar'))
-  audio.addEventListener('pause', () => {
-    if (!audio.error) update('paused', 'Musik dijeda.')
-  })
+  for (const event of ['play', 'playing', 'pause', 'waiting', 'seeking', 'seeked', 'ended', 'error', 'emptied']) {
+    audio.addEventListener(event, sync)
+  }
+
+  let request = 0
   async function play() {
+    const current = ++request
     if (!audio.src || audio.error) audio.src = src.trim()
-    update('playing', 'Memuat musik…')
+    update('loading')
     try {
       await audio.play()
+      if (current === request) sync()
     } catch (error) {
-      if (error instanceof DOMException && error.name === 'AbortError') return
-      failed()
+      if (current !== request) return
+      if (error instanceof DOMException && error.name === 'AbortError') sync()
+      else update('error')
     }
   }
 
   button.addEventListener('click', () => {
     showInfo()
-    if (audio.paused) void play()
-    else audio.pause()
+    if (audio.paused || audio.error || player.dataset.state === 'error') {
+      void play()
+    } else {
+      request++
+      audio.pause()
+      sync()
+    }
   })
   void play()
 }
