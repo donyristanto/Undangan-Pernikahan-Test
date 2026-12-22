@@ -38,14 +38,13 @@ Edit bagian `wedding.event` di [src/config.ts](src/config.ts). Kosongkan nilai y
 
 | Properti | Format |
 | --- | --- |
-| `date` | Tanggal akad dan resepsi dalam format `YYYY-MM-DD` |
-| `akad` | Jam mulai akad dalam format 24 jam `HH:mm` WIB |
-| `reception` | Jam mulai resepsi dalam format 24 jam `HH:mm` WIB |
+| `date` | Tanggal acara dalam format `YYYY-MM-DD` |
+| `startTime` | Waktu utama dan target hitung mundur dalam format `HH:mm` WIB |
+| `akad` | Jam akad terpisah jika tersedia, dalam format `HH:mm` WIB |
+| `reception` | Jam resepsi terpisah jika tersedia, dalam format `HH:mm` WIB |
 | `venue` dan `address` | Nama tempat dan alamat lengkap untuk tampilan dan tombol **Lihat Lokasi** |
 
-[src/event.ts](src/event.ts) memakai zona waktu Asia/Jakarta (WIB). Jika hanya tanggal yang diisi, hitung mundur menuju awal hari pernikahan. Setelah jam akad diisi, hitung mundur menuju jam tersebut. Tanggal kosong atau tidak valid menampilkan pesan tunggu. Saat target tercapai, penghitung berhenti.
-
-Jika tanggal dan jam belum diisi, akad dan resepsi tampil dalam satu judul dengan keterangan singkat. Setelah salah satu data jadwal diisi, jam akad dan resepsi tampil dalam dua kolom.
+[src/event.ts](src/event.ts) menampilkan tanggal dan waktu utama dalam zona Asia/Jakarta (WIB). Hitung mundur menunggu hingga `date` dan `startTime` valid, lalu berhenti saat waktu utama tiba. Kolom jadwal terpisah hanya muncul jika jam akad atau resepsi sudah diisi dan tidak mengubah target hitung mundur.
 
 ## Musik, RSVP, dan buku ucapan
 

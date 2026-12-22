@@ -8,11 +8,12 @@ export const wedding = {
     bride: { photo: '', family: '' },
   },
   event: {
-    date: '',      // YYYY-MM-DD
-    akad: '',      // HH:mm WIB (24 jam)
-    reception: '', // HH:mm WIB (24 jam)
+    date: '2031-08-17', // YYYY-MM-DD
+    startTime: '10:00', // Waktu utama dan target hitung mundur, HH:mm WIB
+    akad: '',           // Opsional, HH:mm WIB
+    reception: '',      // Opsional, HH:mm WIB
     venue: 'SMK PGRI WLINGI\nKampus 2',
-    address: 'Ngambak, Beru, Kec. Wlingi, Kabupaten Blitar, Jawa Timur',
+    address: 'Ngambak, Beru, Kec. Wlingi, Kabupaten Blitar, Jawa Timur.',
   },
   // Simpan foto di public/galeri/. Contoh src: '/galeri/foto-01.webp'.
   // Isi alt dengan deskripsi foto. Entri kosong memakai ilustrasi sementara.
