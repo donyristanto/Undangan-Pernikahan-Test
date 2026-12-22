@@ -1,0 +1,103 @@
+@import '@fontsource/cormorant-garamond/latin-500.css';
+@import '@fontsource/pinyon-script/latin-400.css';
+
+:root {
+  --paper: #fff0df;
+  --maroon: #601623;
+  --gold: #aa733c;
+  --script: 'Pinyon Script', cursive;
+  --scene: url('/joglo.webp');
+  font: 500 100% 'Cormorant Garamond', Georgia, serif;
+  color: var(--maroon);
+  background: var(--paper);
+}
+
+body, h1, p {
+  margin: 0;
+}
+
+.invitation {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(0.75rem, 2svh, 1.75rem);
+  padding: 3svh 15% 53svh;
+  text-align: center;
+  background: var(--scene) center / 100% 100% no-repeat;
+}
+
+.intro {
+  font: 400 clamp(1.6rem, 5svh, 4rem)/1.2 var(--script);
+}
+
+h1 {
+  font-size: clamp(2rem, min(6.4vw, 10svh), 8rem);
+  font-weight: 500;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+  overflow-wrap: anywhere;
+}
+
+.ampersand {
+  font-size: 0.68em;
+  vertical-align: 0.12em;
+  color: #93602f;
+}
+
+time {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  font-size: clamp(1rem, 2.7svh, 1.75rem);
+  letter-spacing: 0.055em;
+}
+
+time::before, time::after {
+  content: '';
+  width: 2em;
+  height: 1px;
+  background: var(--gold);
+}
+
+/* Bingkai atas dan joglo memakai gambar yang sama agar proporsinya tetap terjaga di HP. */
+@media (max-aspect-ratio: 6/5) {
+  .invitation {
+    position: relative;
+    isolation: isolate;
+    background: none;
+    padding: 14svh 6% min(37svh, 65vw);
+  }
+
+  .invitation::before, .invitation::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--scene) top center / 100% auto no-repeat;
+    mask-image: linear-gradient(black 5%, transparent min(24svh, 30vw));
+  }
+
+  .invitation::after {
+    background-position: center bottom;
+    background-size: 145% min(111vw, 68svh);
+    mask-image: linear-gradient(to top, black min(29svh, 55vw), transparent min(49svh, 90vw));
+  }
+
+  h1 {
+    display: grid;
+    gap: 0.15em;
+    font-size: clamp(2rem, min(14vw, 8svh), 6rem);
+  }
+
+  .intro {
+    font-size: clamp(1.75rem, min(9vw, 5svh), 3.5rem);
+  }
+
+  time {
+    font-size: clamp(1rem, 4.85vw, 1.5rem);
+  }
+}
