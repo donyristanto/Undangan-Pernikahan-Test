@@ -4,19 +4,44 @@ const cover = document.querySelector<HTMLElement>('#cover')
 const openButton = document.querySelector<HTMLButtonElement>('#open-invitation')
 const content = document.querySelector<HTMLElement>('#invitation-content')
 const scene = document.querySelector<HTMLElement>('.scene')
-const placeholderNames = document.querySelector<HTMLElement>('.placeholder__names')
+const profiles = document.querySelector<HTMLElement>('#mempelai')
 const groom = document.querySelector<HTMLElement>('#groom')
 const bride = document.querySelector<HTMLElement>('#bride')
 
-if (!cover || !openButton || !content || !scene || !placeholderNames || !groom || !bride) {
+if (!cover || !openButton || !content || !scene || !profiles || !groom || !bride) {
   throw new Error('Elemen sampul undangan tidak ditemukan.')
 }
 
 const couple = `${wedding.groom} & ${wedding.bride}`
 document.title = `Undangan Pernikahan ${couple}`
-placeholderNames.textContent = couple
 groom.textContent = wedding.groom
 bride.textContent = wedding.bride
+
+for (const role of ['groom', 'bride'] as const) {
+  const profile = document.querySelector(`#profile-${role}`)!
+  const portrait = profile.querySelector('img')!
+  const familyLine = profile.querySelector<HTMLElement>('.profile__family')!
+  const { photo, family } = wedding.profiles[role]
+
+  profile.querySelector('h3')!.textContent = wedding[role]
+  familyLine.textContent = family.trim()
+  familyLine.hidden = !family.trim()
+
+  const illustrationAlt = portrait.alt
+  const showIllustration = () => {
+    portrait.alt = illustrationAlt
+    portrait.classList.add('portrait--illustration')
+    portrait.src = '/pengantin.webp'
+  }
+
+  if (photo.trim()) {
+    portrait.addEventListener('error', showIllustration, { once: true })
+    portrait.alt = `Foto ${wedding[role]}`
+    portrait.src = photo.trim()
+  } else {
+    showIllustration()
+  }
+}
 
 openButton.addEventListener('click', async () => {
   openButton.disabled = true
@@ -27,5 +52,6 @@ openButton.addEventListener('click', async () => {
   await Promise.allSettled(scene.getAnimations().map(animation => animation.finished))
   cover.hidden = true
   content.inert = false
+  profiles.hidden = false
   content.focus({ preventScroll: true })
 }, { once: true })
