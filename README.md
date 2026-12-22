@@ -45,6 +45,34 @@ Edit bagian `wedding.event` di [src/config.ts](src/config.ts). Kosongkan nilai y
 
 [src/event.ts](src/event.ts) memakai zona waktu Asia/Jakarta (WIB). Jika hanya tanggal yang diisi, hitung mundur menuju awal hari pernikahan. Setelah jam akad diisi, hitung mundur menuju jam tersebut. Tanggal kosong atau tidak valid menampilkan pesan tunggu. Saat target tercapai, penghitung berhenti.
 
+Jika tanggal dan jam belum diisi, akad dan resepsi tampil dalam satu judul dengan keterangan singkat. Setelah salah satu data jadwal diisi, jam akad dan resepsi tampil dalam dua kolom.
+
+## Cerita dan galeri
+
+Teks **Cerita Kami** ada di bagian `#cerita` pada [index.html](index.html). Untuk memasang foto, buat folder `public/galeri/` dan simpan berkas foto di sana. Edit daftar `wedding.gallery` dalam [src/config.ts](src/config.ts). Contoh satu entri untuk berkas `public/galeri/foto-01.webp`
+
+```ts
+{ src: '/galeri/foto-01.webp', alt: 'Anif dan Anin' },
+```
+
+Sesuaikan `alt` dengan isi foto. Tambah, hapus, atau pindahkan entri untuk mengatur jumlah dan urutan foto. Di desktop, urutannya dari atas ke bawah lalu ke kolom berikutnya. Di HP, geser ke samping atau gunakan tombol panah. Foto asli tampil utuh mengikuti proporsinya.
+
+[src/gallery.ts](src/gallery.ts) menampilkan ilustrasi jika `src` kosong atau gambar gagal dimuat. Keterangan sementara hilang saat semua foto tersedia. Daftar kosong `[]` menyembunyikan galeri.
+
+<details>
+<summary>Prompt ilustrasi sementara dari ImageGen bawaan untuk public/galeri-ilustrasi.webp</summary>
+
+Make a perfectly square sheet of FOUR separate antique watercolor illustrations for an elegant Javanese wedding album. A precise 2 by 2 grid with four equal square panels meeting at the exact midpoints, edge to edge with no borders, no lines, gutters, margins or separators. No text, no numbers, no people, no faces or hands. Soft painterly detail and fine confident ink lines on warm textured ivory paper, botanical illustration quality, with a palette of deep wine red, warm cream, sage and antique gold. Keep the key subjects centered in their individual quarters. Top left panel: a cascade of white jasmine buds and ivory bridal jasmine strands with tiny dark red rosebuds draped over a rich burgundy velvet traditional Javanese gold-embroidered bridal garment seen in close-up, no human body. Top right panel: a wide distant romantic landscape of misty wooded hills and rice fields in East Java, a low terracotta roof wooden joglo nestled among tropical trees, blush sky above. Bottom left panel: two simple intertwined gold wedding bands lying together on elegant ivory and ochre hand-drawn kawung batik cloth with a few white jasmine flowers. Bottom right panel: delicate crimson and pink orchids and green leaves framing a carved teak Javanese gebyok door in warm dappled light. Fill the entire square with four distinct paintings of equal size.
+
+</details>
+
+<details>
+<summary>Prompt ilustrasi wayang dari ImageGen bawaan untuk public/wayang.webp</summary>
+
+A single traditional Javanese wayang kulit wedding vignette, an exquisite small antique engraved print on perfectly pure white. Landscape 3:2 composition. Two full-length, slender stylized Indonesian leather shadow puppets from Central Java, a noble male groom on the left and a female bride on the right, gracefully leaning inward and facing each other, heads slightly bowed. True flat wayang kulit anatomy, elongated delicate arms, narrow white faces in profile with long fine pointed noses, almond eyes, black hair in elaborate carved hair buns, gold headdresses, intricately perforated patterned batik sarongs, the delicate thin traditional control rods. A low sinuous line of hand-drawn stylized Javanese cloud and leaf scrollwork beneath their feet and a few small elegant curling stems either side. Limited print palette of deep burgundy and antique ochre gold with dark brown outlines and fine white negative space. Crisp intricate two-dimensional fine lines. Isolate the entire artwork on solid white with small margins, nothing cropped. No shadows, no texture on background, no gradients, no frame, no lettering or words, no paper mockup.
+
+</details>
+
 <details>
 <summary>Prompt ilustrasi contoh dari ImageGen bawaan</summary>
 

@@ -1,5 +1,6 @@
 import { wedding } from './config'
 import { showEvent } from './event'
+import { showGallery } from './gallery'
 
 const cover = document.querySelector<HTMLElement>('#cover')
 const openButton = document.querySelector<HTMLButtonElement>('#open-invitation')
@@ -44,6 +45,22 @@ for (const role of ['groom', 'bride'] as const) {
   }
 }
 
+function revealOnScroll() {
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+  if (motion.matches || !('IntersectionObserver' in window)) return
+
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue
+      entry.target.classList.add('entering')
+      observer.unobserve(entry.target)
+    }
+  })
+
+  document.querySelectorAll('[data-reveal]').forEach(element => observer.observe(element))
+  motion.addEventListener('change', () => observer.disconnect(), { once: true })
+}
+
 openButton.addEventListener('click', async () => {
   openButton.disabled = true
   cover.classList.add('is-opening')
@@ -55,5 +72,8 @@ openButton.addEventListener('click', async () => {
   content.inert = false
   profiles.hidden = false
   showEvent(wedding.event)
+  document.querySelector<HTMLElement>('#cerita')!.hidden = false
+  showGallery(wedding.gallery)
+  revealOnScroll()
   content.focus({ preventScroll: true })
 }, { once: true })
