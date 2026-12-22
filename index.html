@@ -40,9 +40,40 @@
         aria-label="Konten undangan"
       >
         <div class="scene" aria-hidden="true"></div>
-        <div class="placeholder">
-          <p>Terima kasih telah membuka undangan kami.</p>
-          <p class="placeholder__names"></p>
+        <div class="opening">
+          <p class="monogram" aria-hidden="true">AAN</p>
+          <h2>Assalamu’alaikum warahmatullahi wabarakatuh</h2>
+          <p class="opening__message">
+            Dengan penuh rasa syukur, kami mengundang Bapak, Ibu, dan Saudara
+            untuk hadir dan berbagi kebahagiaan di hari pernikahan kami.
+          </p>
+        </div>
+        <a class="profiles-link" href="#mempelai">
+          Kedua Mempelai
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="m3 6 5 5 5-5"/>
+          </svg>
+        </a>
+      </section>
+
+      <section class="profiles" id="mempelai" aria-labelledby="profiles-title" tabindex="-1" hidden>
+        <div class="profiles__paper">
+          <h2 id="profiles-title">Kedua Mempelai</h2>
+          <div class="profiles__pair">
+            <article class="profile" id="profile-groom">
+              <img class="portrait" alt="Ilustrasi mempelai pria" width="300" height="400"/>
+              <p class="profile__label">Mempelai Pria</p>
+              <h3></h3>
+              <p class="profile__family" hidden></p>
+            </article>
+            <span class="profiles__divider" aria-hidden="true">&amp;</span>
+            <article class="profile" id="profile-bride">
+              <img class="portrait" alt="Ilustrasi mempelai wanita" width="300" height="400"/>
+              <p class="profile__label">Mempelai Wanita</p>
+              <h3></h3>
+              <p class="profile__family" hidden></p>
+            </article>
+          </div>
         </div>
       </section>
     </main>
