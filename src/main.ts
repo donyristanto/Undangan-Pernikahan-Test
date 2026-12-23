@@ -1,4 +1,5 @@
 import { wedding } from './config'
+import { setupEnvelope } from './envelope'
 import { renderEvent } from './event'
 import { showGallery } from './gallery'
 import { startMusic } from './music'
@@ -84,6 +85,7 @@ openButton.addEventListener('click', async () => {
   document.querySelector<HTMLElement>('#cerita')!.hidden = false
   showGallery(wedding.gallery)
   setupGuestForms(wedding.rsvp)
+  setupEnvelope(wedding.envelope)
   document.querySelector('footer')!.hidden = false
   revealOnScroll()
   if (!document.activeElement?.closest('.music')) {

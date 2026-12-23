@@ -1,4 +1,9 @@
 export const wedding = {
+  envelope: {
+    bank: 'Bank BCA',
+    recipient: 'Dony Dwi RIstanto',
+    number: '3221064061',
+  },
   groom: 'Anif Fakturesa Ravael',
   bride: 'Anindita Nafisah Farras Putri',
   // Foto konsep di public/profil/. Kosongkan photo untuk memakai ilustrasi.

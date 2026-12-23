@@ -276,6 +276,24 @@
           </p>
         </div>
       </section>
+
+      <section class="envelope" id="amplop" aria-labelledby="envelope-title" hidden>
+        <h2 class="section-title" id="envelope-title">Amplop Digital</h2>
+        <p>Doa dan restu Anda sudah lebih dari cukup.</p>
+        <div class="envelope__body">
+          <button id="envelope-toggle" type="button" aria-expanded="false" aria-controls="envelope-details">
+            <span class="envelope__seal" aria-hidden="true">AAN</span>
+            <span id="envelope-label">Buka Amplop</span>
+          </button>
+          <div id="envelope-details" hidden>
+            <strong id="envelope-bank"></strong>
+            <p id="envelope-recipient"></p>
+            <p id="envelope-number"></p>
+            <button class="invitation-link" type="button" id="envelope-copy">Salin Nomor Rekening</button>
+            <p id="envelope-status" role="status"></p>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="footer" hidden>
