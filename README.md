@@ -49,7 +49,7 @@ Edit bagian `wedding.event` di [src/config.ts](src/config.ts). Kosongkan nilai y
 
 ## Musik, RSVP, dan buku ucapan
 
-**Dayasmara — Wisnu Jaya** mulai saat tamu menekan **Buka Undangan** dan berulang setiap kali selesai. Di HP, pemutar memiliki baris sendiri di atas halaman. Di desktop, tombol ada di kanan atas. Tekan segitiga berwarna marun pada latar gading untuk memutar atau dua garis pada latar marun untuk menjeda. Untuk mengganti lagu, ganti berkas `public/audio/dayasmara.m4a` dan sesuaikan judul, artis, serta jalur berkas di `wedding.music` pada [src/config.ts](src/config.ts).
+**Dayasmara — Wisnu Jaya** mulai saat tamu menekan **Buka Undangan** dan berulang setiap kali selesai. Di HP, pemutar memiliki baris sendiri di atas halaman setelah sampul selesai dibuka. Di desktop, tombol ada di kanan atas. Tekan segitiga berwarna marun pada latar gading untuk memutar atau dua garis pada latar marun untuk menjeda. Untuk mengganti lagu, ganti berkas `public/audio/dayasmara.m4a` dan sesuaikan judul, artis, serta jalur berkas di `wedding.music` pada [src/config.ts](src/config.ts). Jika berkas audio dihapus, kosongkan `src` agar pemutar menampilkan status musik belum tersedia.
 
 Untuk demo, isi nama, pilih **Hadir** atau **Tidak hadir**, lalu tekan **Simpan RSVP**. Buka **Daftar RSVP · Demo pemilik** di bawah formulir. Setiap konfirmasi menambah satu baris. Daftar ini hanya simulasi dan bisa dilihat oleh siapa pun yang memakai profil browser yang sama.
 
@@ -58,6 +58,20 @@ Untuk demo, isi nama, pilih **Hadir** atau **Tidak hadir**, lalu tekan **Simpan 
 Untuk mencoba buku ucapan, simpan satu ucapan lalu pilih nama bertanda **Anda**. Buka **Kode penulis** dan catat kodenya. Pilih **Ganti ke penulis baru** untuk mencoba penulis lain, termasuk dengan nama yang sama. Nama yang berbeda otomatis mendapat kode baru. Untuk kembali, masukkan kode sebelumnya di browser yang sama.
 
 Dalam mode **Tamu**, hanya ucapan dengan kode aktif yang dapat dibuka. **Demo pemilik** mengizinkan semua nama dibuka satu per satu dan otomatis berakhir saat halaman dimuat ulang. Siapa pun dapat mengaktifkannya. Ini hanya simulasi tampilan dengan data teks biasa. Jangan gunakan untuk data pribadi.
+
+## Amplop digital dan pratinjau tautan
+
+Edit bagian `wedding.envelope` di [src/config.ts](src/config.ts) untuk mengganti informasi rekening.
+
+| Properti | Isi |
+| --- | --- |
+| `bank` | Nama bank tujuan |
+| `recipient` | Nama pemilik rekening |
+| `number` | Nomor rekening yang ditampilkan dan disalin |
+
+[src/envelope.ts](src/envelope.ts) membuka dan menutup detail rekening saat tamu menekan **Buka Amplop** serta menyalin nomor rekening ke clipboard (dengan pesan panduan manual jika penyalinan otomatis gagal). Segel monogram `AAN` pada amplop ada di bagian `#amplop` pada [index.html](index.html).
+
+Sebelum situs dipublikasikan, perbarui nilai `og:image` dan `twitter:image` di [index.html](index.html) dari `/joglo.webp` ke URL lengkap `https://...` agar pratinjau tautan di WhatsApp dan media sosial muncul dengan baik. Sesuaikan pula `og:title`, `og:description`, dan `meta[name="description"]` jika nama mempelai berubah.
 
 ## Cerita dan galeri
 

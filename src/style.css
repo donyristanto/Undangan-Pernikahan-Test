@@ -955,13 +955,18 @@ body, h1, p { margin: 0; }
 .music.show-info .music__info { opacity: 1; }
 
 /* Di HP, sisakan satu baris di atas halaman untuk pemutar dan tujuan tautan. */
-@media (max-width: 64rem), (pointer: coarse) {
-  html:has(.music:not([hidden])) {
+@media (max-width: 64rem) {
+  body:has(#cover:not([hidden])) .music {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  html:has(#cover[hidden]):has(.music:not([hidden])) {
     --music-height: calc(4rem + env(safe-area-inset-top));
     scroll-padding-top: var(--music-height);
   }
 
-  .music {
+  html:has(#cover[hidden]) .music {
     position: sticky;
     inset: 0 0 auto;
     display: flex;
@@ -1002,7 +1007,7 @@ body, h1, p { margin: 0; }
   .music__action { display: inline; }
   .music[data-state="missing"] button { display: none; }
 
-  html:has(.music:not([hidden])) :is(.invitation-content, .footer) {
+  html:has(#cover[hidden]):has(.music:not([hidden])) :is(.invitation-content, .footer) {
     min-height: calc(100dvh - var(--music-height));
   }
 
