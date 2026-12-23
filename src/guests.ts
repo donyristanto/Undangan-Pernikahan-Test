@@ -21,7 +21,7 @@ function readRsvps(options: string[]): Rsvp[] | null {
   }
 }
 
-function showRsvps(entries: Rsvp[] | null) {
+function showRsvps(entries: Rsvp[] | null, options: string[]) {
   const table = document.querySelector<HTMLTableElement>('.rsvp-demo table')!
   const status = document.querySelector<HTMLElement>('.rsvp-demo__status')!
   const body = table.tBodies[0]
@@ -36,8 +36,11 @@ function showRsvps(entries: Rsvp[] | null) {
     return
   }
 
-  const attending = entries.filter(entry => entry.attendance === 'Hadir').length
-  status.textContent = `Hadir ${attending} · Tidak hadir ${entries.length - attending}`
+  const summary = options.map(option => {
+    const count = entries.filter(entry => entry.attendance === option).length
+    return `${option} ${count}`
+  })
+  status.textContent = summary.join(' · ')
   for (const entry of entries) {
     const row = body.insertRow()
     row.insertCell().textContent = entry.name
@@ -87,9 +90,9 @@ export function setupGuestForms({ name, attendance }: typeof wedding.rsvp) {
   select.add(placeholder)
   for (const option of attendance.options) select.add(new Option(option, option))
 
-  showRsvps(readRsvps(attendance.options))
+  showRsvps(readRsvps(attendance.options), attendance.options)
   window.addEventListener('storage', event => {
-    if (event.key === rsvpKey || event.key === null) showRsvps(readRsvps(attendance.options))
+    if (event.key === rsvpKey || event.key === null) showRsvps(readRsvps(attendance.options), attendance.options)
   })
 
   setupForm(rsvp, () => {
@@ -106,7 +109,7 @@ export function setupGuestForms({ name, attendance }: typeof wedding.rsvp) {
     } catch {
       return { ok: false, message: 'RSVP gagal disimpan. Periksa izin dan ruang penyimpanan browser ini.' }
     }
-    showRsvps(entries)
+    showRsvps(entries, attendance.options)
     return {
       ok: true,
       message: `RSVP “${select.value}” tersimpan di browser ini. Data tidak dikirim secara online.`,

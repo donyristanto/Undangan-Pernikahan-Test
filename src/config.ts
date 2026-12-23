@@ -1,7 +1,7 @@
 export const wedding = {
   envelope: {
     bank: 'Bank BCA',
-    recipient: 'Dony Dwi RIstanto',
+    recipient: 'Dony Dwi Ristanto',
     number: '3221064061',
   },
   groom: 'Anif Fakturesa Ravael',
