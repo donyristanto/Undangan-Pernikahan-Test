@@ -1327,6 +1327,103 @@ body, h1, p { margin: 0; }
   min-height: 100dvh;
 }
 
+.envelope {
+  background: var(--stationery);
+  padding: var(--section-space) var(--section-inset);
+  text-align: center;
+  font-size: 1.2rem;
+  border-top: 4px double var(--gold);
+}
+
+.envelope > p { margin: .6rem auto 1.6rem; text-wrap: balance; }
+.envelope__body {
+  max-width: 26rem;
+  margin-inline: auto;
+  border-radius: .55rem;
+  box-shadow: 0 .8rem 1.6rem #52250e30;
+}
+
+#envelope-toggle {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 1rem;
+  width: 100%;
+  min-height: 11rem;
+  padding: 1.25rem;
+  border: 1px solid var(--gold);
+  border-radius: inherit;
+  background: linear-gradient(155deg, #831f35cc, #480b19ed), url('/kawung.svg') center / 3rem, var(--maroon);
+  box-shadow: inset 0 0 0 5px var(--maroon), inset 0 0 0 6px #e9c68599;
+  color: var(--paper);
+  font: inherit;
+  cursor: pointer;
+}
+
+#envelope-toggle::before, #envelope-toggle::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 48%;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: var(--light-gold);
+  transform-origin: top;
+  transition: transform .25s ease;
+}
+
+#envelope-toggle::after {
+  bottom: calc(48% + 2px);
+  background: url('/serat.svg'), linear-gradient(#901f36, #661126);
+}
+
+#envelope-toggle[aria-expanded="true"]::before,
+#envelope-toggle[aria-expanded="true"]::after { transform: scaleY(.36); }
+
+.envelope__seal {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 3.8rem;
+  aspect-ratio: 1;
+  border: 4px double #93591f;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #c28a3c, #fff0b8 45%, #ce9345);
+  color: #63162a;
+  box-shadow: 0 2px 0 #9a5b24, 0 5px 10px #32050e80;
+  font-size: 1.05rem;
+  font-weight: bold;
+}
+
+#envelope-toggle:hover { filter: brightness(1.1); }
+.envelope button:focus-visible { outline: 3px solid var(--maroon); outline-offset: 4px; }
+
+#envelope-details {
+  padding: 1.4rem .85rem .65rem;
+  background: #fffaf0;
+  border: 4px double var(--gold);
+  border-radius: .5rem;
+  overflow-wrap: anywhere;
+}
+
+#envelope-bank { font-size: 1.5rem; }
+#envelope-number {
+  margin-block: 1rem;
+  font: 600 clamp(1rem, 5vw, 1.35rem)/1.5 monospace;
+  user-select: all;
+}
+#envelope-copy { max-width: 100%; padding-inline: .75rem; }
+#envelope-status { margin-top: .5rem; min-height: 1.4em; font-size: 1.08rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  #envelope-details { animation: unfold-envelope .25s ease-out; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #envelope-toggle::before, #envelope-toggle::after { transition: none; }
+}
+@keyframes unfold-envelope {
+  from { opacity: 0; transform: translateY(-.8rem); }
+}
+
 .closing {
   position: relative;
   overflow: hidden;
